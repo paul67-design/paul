@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AraAraBakaneyo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #eadcff, #f9e5f5);
+    overflow: hidden;
+    color: #684568;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: float 7s linear infinite;
+    opacity: .5;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    width: 88%;
+    max-width: 390px;
+    background: rgba(255,255,255,.75);
+    padding: 35px 24px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px #a875a533;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 14px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #876b89;
+    margin-bottom: 22px;
+}
+
+button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+    margin: 5px;
+}
+
+.yes {
+    background: #d89acb;
+    color: white;
+}
+
+.no {
+    background: #f1e1f0;
+    color: #916b91;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.hidden {
+    display: none;
+}
+
+.small {
+    font-size: 12px;
+    margin-top: 20px;
+    opacity: .7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card" id="page1">
+    <div class="emoji">🤨</div>
+    <h1>Well, well, well...</h1>
+    <p>
+        Look who's here.<br>
+        I wasn't expecting you to open this<br>
+        But since andito na ikaw
+    </p>
+    <button class="yes" onclick="nextPage()">Continue?</button>
+    <p class="small">click m gago di to scam</p>
+</div>
+
+<div class="card hidden" id="page2">
+    <div class="emoji">🧑🏿‍🦲</div>
+    <h1>Can I ask you something?</h1>
+    <p>
+        Don't get too excited ha<br>
+        I just have a little question<br>
+        Promise you won't laugh?
+    </p>
+    <button class="yes" onclick="nextPage2()">Ask me then</button>
+</div>
+
+<div class="card hidden" id="page3">
+    <div class="emoji">😏</div>
+    <h1>So here's the thing kasi</h1>
+    <p>
+        I've been wanting to get to know you more
+        not just the usual conversations,
+        but the little things about you rin
+        ur random chismis, your laughs(iloveurgiggles),
+        and everything in between.
+    </p>
+    <p>and I think you already know where this is going HAHAHAHWYQHAHS</p>
+    <button class="yes" onclick="nextPage3()">ok lesgo</button>
+</div>
+
+<div class="card hidden" id="page4">
+    <div class="emoji">👬🏿</div>
+    <h1>crush kta boi</h1>
+    <p>
+        crush back m ba q<br>
+        kidding aside, uhm I really wanna
+      know u well huhu, and nasabi k naba na
+      i love it when youre laughing like, 
+      cutest thing in da world
+        
+    </p>
+
+    <button class="yes" onclick="accepted()">YESS ANG CUTE CUTE MO</button>
+    <button class="no" id="noBtn" onmouseover="runAway()" onclick="runAway()">NOO</button>
+
+    <p class="small">feel ko crush mo q</p>
+</div>
+
+<div class="card hidden" id="page5">
+    <div class="emoji">👬🏿</div>
+    <h1>legit ba?🥺🥺</h1>
+    <p>
+        HWJEJWHWHSHS OKAY SALAMT...
+      JOKE PLEASE HWHEJEHEH I REALLY WANT U
+      SUPER AND I REALLY WANNA KNOW U BETTER
+    </p>
+    <p>
+        ano na next nyan HAHWJWJWHQHHA
+    </p>
+    <div class="small">— im obsessed and puss/esive</div>
+</div>
+
+<script>
+function showPage(oldPage, newPage) {
+    document.getElementById(oldPage).classList.add("hidden");
+    document.getElementById(newPage).classList.remove("hidden");
+}
+
+function nextPage() {
+    showPage("page1", "page2");
+}
+
+function nextPage2() {
+    showPage("page2", "page3");
+}
+
+function nextPage3() {
+    showPage("page3", "page4");
+}
+
+function accepted() {
+    showPage("page4", "page5");
+}
+
+function runAway() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "fixed";
+    btn.style.left = Math.random() * 70 + 10 + "%";
+    btn.style.top = Math.random() * 70 + 10 + "%";
+}
+
+// Floating hearts
+const hearts = ["♡", "💜", "💜🩷", "✧", "♥"];
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 4 + 5 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}, 500);
+</script>
+
+</body>
+</html>
