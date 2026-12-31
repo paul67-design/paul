@@ -3,225 +3,411 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AraAraBakaneyo</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To Those I'll Always Be Grateful For</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+:root{
+--ink:#f7f1ff;
+--muted:#c6bddf;
+--pink:#ffb9dc;
+--blue:#a9d9ff;
 }
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #fce4ec, #eadcff, #f9e5f5);
-    overflow: hidden;
-    color: #684568;
+body{
+margin:0;min-height:100vh;
+background:radial-gradient(ellipse at 50% -10%,#4c427e,#211d49 42%,#0b0b1e);
+color:var(--ink);
+font-family:Georgia,serif;
+overflow-x:hidden;
 }
-
-.heart {
-    position: absolute;
-    bottom: -30px;
-    animation: float 7s linear infinite;
-    opacity: .5;
-    pointer-events: none;
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+position:absolute;color:white;opacity:.7;
+animation:blink 3s infinite alternate;
 }
-
-@keyframes float {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+@keyframes blink{
+to{opacity:.15;transform:scale(.65)}
 }
-
-.card {
-    width: 88%;
-    max-width: 390px;
-    background: rgba(255,255,255,.75);
-    padding: 35px 24px;
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 10px 40px #a875a533;
-    backdrop-filter: blur(10px);
-    z-index: 2;
+.wrap{
+position:relative;z-index:1;
+width:min(100% - 30px,760px);
+margin:auto;padding:55px 0 40px;
+text-align:center;
 }
-
-.emoji {
-    font-size: 55px;
-    margin-bottom: 15px;
+.kicker{
+font:700 10px Arial;
+letter-spacing:4px;color:var(--blue)
 }
-
-h1 {
-    font-size: 27px;
-    margin-bottom: 14px;
+h1{
+font-size:clamp(37px,9vw,68px);
+line-height:1.02;margin:17px 0 12px;
+font-weight:normal;
 }
-
-p {
-    font-size: 15px;
-    line-height: 1.7;
-    color: #876b89;
-    margin-bottom: 22px;
+h1 em{color:var(--pink);font-style:normal}
+.intro{
+max-width:480px;margin:auto;
+color:var(--muted);font:14px/1.8 Arial;
 }
-
-button {
-    border: none;
-    padding: 12px 25px;
-    border-radius: 30px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: .2s;
-    margin: 5px;
+.line{
+width:80px;height:1px;
+background:linear-gradient(90deg,transparent,#eacaff,transparent);
+margin:28px auto;
 }
-
-.yes {
-    background: #d89acb;
-    color: white;
+.prompt{
+font:11px Arial;letter-spacing:2px;
+color:#d5c9f1;margin-bottom:18px;
 }
-
-.no {
-    background: #f1e1f0;
-    color: #916b91;
-    position: relative;
+.envelopes{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:16px;max-width:530px;margin:auto;
 }
-
-button:hover {
-    transform: scale(1.07);
+.env{
+border:1px solid #ffffff27;
+background:linear-gradient(145deg,#ffffff19,#ffffff08);
+border-radius:20px;padding:24px 12px;
+cursor:pointer;transition:.3s;
+color:var(--ink);
 }
-
-.hidden {
-    display: none;
+.env:hover{
+transform:translateY(-7px);
+background:#ffffff20;
+border-color:#ffffff55;
 }
-
-.small {
-    font-size: 12px;
-    margin-top: 20px;
-    opacity: .7;
+.icon{
+font-size:48px;display:block;margin:5px 0 16px;
+}
+.env b{
+display:block;font:700 13px Arial;
+letter-spacing:.5px;
+}
+.env small{
+display:block;color:var(--muted);
+font:11px Arial;margin-top:9px;line-height:1.5;
+}
+.note{
+font:11px Arial;color:#aaa1c9;margin-top:22px;
+}
+.letter{
+display:none;text-align:left;
+margin:25px auto 0;max-width:570px;
+padding:25px 24px;
+border:1px solid #ffffff2b;
+border-radius:22px;
+background:linear-gradient(145deg,#ffffff1b,#ffffff0b);
+box-shadow:0 20px 60px #0004;
+animation:rise .45s ease;
+}
+.letter.show{display:block}
+@keyframes rise{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:none}
+}
+.tag{
+font:700 10px Arial;
+letter-spacing:3px;color:var(--pink);
+}
+.letter h2{
+font-size:29px;font-weight:normal;
+margin:10px 0 17px;
+}
+.letter p{
+font:14px/1.9 Arial;
+color:#e6e0f4;margin:0 0 13px;
+}
+.sign{
+color:var(--pink);
+font:italic 17px Georgia;
+margin-top:20px;
+}
+.close{
+display:inline-block;margin-top:15px;
+padding:10px 16px;
+border:1px solid #ffffff35;
+border-radius:25px;
+background:#ffffff10;
+color:white;cursor:pointer;
+font:12px Arial;
+}
+.bottom{
+margin-top:45px;color:#938bb5;
+font:10px Arial;letter-spacing:2px;
+}
+#toast{
+position:fixed;inset:0;display:none;
+place-items:center;z-index:5;
+background:#080817a8;
+backdrop-filter:blur(8px);padding:20px;
+}
+#toast.show{display:grid}
+.finalcard{
+width:min(100%,420px);
+padding:32px 24px;
+border:1px solid #ffffff35;
+border-radius:25px;
+background:linear-gradient(145deg,#393064,#17152f);
+text-align:center;
+box-shadow:0 20px 80px #0009;
+}
+.finalcard .big{font-size:52px}
+.finalcard h2{
+font-size:30px;font-weight:normal;
+}
+.finalcard p{
+font:14px/1.8 Arial;color:#ded7f0;
+}
+.fire{
+position:fixed;z-index:9;
+pointer-events:none;font-size:19px;
+animation:pop 1.7s ease-out forwards;
+}
+@keyframes pop{
+to{
+transform:translate(var(--x),var(--y))
+rotate(220deg) scale(.2);
+opacity:0;
+}
+}
+@media(max-width:480px){
+.wrap{padding-top:40px}
+.envelopes{gap:10px}
+.env{padding:20px 8px;border-radius:16px}
+.icon{font-size:40px}
+.env b{font-size:11px}
+.env small{font-size:10px}
+.letter{padding:21px 18px}
 }
 </style>
 </head>
 
 <body>
+<div id="sky"></div>
 
-<div id="hearts"></div>
+<main class="wrap">
 
-<div class="card" id="page1">
-    <div class="emoji">🤨</div>
-    <h1>Well, well, well...</h1>
-    <p>
-        Look who's here.<br>
-        I wasn't expecting you to open this<br>
-        But since andito na ikaw
-    </p>
-    <button class="yes" onclick="nextPage()">Continue?</button>
-    <p class="small">click m gago di to scam</p>
+<div class="kicker">
+LITTLE APPRECIATION
 </div>
 
-<div class="card hidden" id="page2">
-    <div class="emoji">🧑🏿‍🦲</div>
-    <h1>Can I ask you something?</h1>
-    <p>
-        Don't get too excited ha<br>
-        I just have a little question<br>
-        Promise you won't laugh?
-    </p>
-    <button class="yes" onclick="nextPage2()">Ask me then</button>
+<h1>To Those <em>I'll Always Be Grateful</em><br>For</h1>
+
+<p class="intro">
+Before the year gets busy, I wanted to leave
+a little something for the people who made
+my days better. jwhahha loveu frends
+</p>
+
+<div class="line"></div>
+
+<div class="prompt">
+CHOOSE YOUR ENVELOPE TO OPEN
 </div>
 
-<div class="card hidden" id="page3">
-    <div class="emoji">😏</div>
-    <h1>So here's the thing kasi</h1>
-    <p>
-        I've been wanting to get to know you more
-        not just the usual conversations,
-        but the little things about you rin
-        ur random chismis, your laughs(iloveurgiggles),
-        and everything in between.
-    </p>
-    <p>and I think you already know where this is going HAHAHAHWYQHAHS</p>
-    <button class="yes" onclick="nextPage3()">ok lesgo</button>
+<section class="envelopes">
+
+<button class="env" onclick="openLetter('love')">
+<span class="icon">💜</span>
+<b>MY LOVE</b>
+<small>for my wifey 💜</small>
+</button>
+
+<button class="env" onclick="openLetter('people')">
+<span class="icon">👬🏿</span>
+<b>IMPORTANT PEOPLE<br>IN MY LIFE</b>
+<small>for my homies & friends </small>
+</button>
+
+</section>
+
+<div class="note">
+P.S. YES, YOU'RE ALLOWED TO OPEN BOTH.
 </div>
 
-<div class="card hidden" id="page4">
-    <div class="emoji">👬🏿</div>
-    <h1>crush kta boi</h1>
-    <p>
-        crush back m ba q<br>
-        kidding aside, uhm I really wanna
-      know u well huhu, and nasabi k naba na
-      i love it when youre laughing like, 
-      cutest thing in da world
-        
-    </p>
+<!-- LOVE LETTER -->
+<article class="letter" id="love">
 
-    <button class="yes" onclick="accepted()">YESS ANG CUTE CUTE MO</button>
-    <button class="no" id="noBtn" onmouseover="runAway()" onclick="runAway()">NOO</button>
+<div class="tag">A LETTER FOR MY PERSON</div>
 
-    <p class="small">feel ko crush mo q</p>
+<h2>To my love, my wifey. 💗</h2>
+
+<p>
+Happy New Year, my Jennie, wifey, asawa, misis ko, I just want to take this moment to tell you how much I love you and how thankful I am that you came into my life. Thank you for making my life more livable, for giving me reasons to smile, and for adding colors to my once monochrome(black yon diba?) world. You made the ordinary days feel a little more special just by being part of them. Yk, bagonf taon n so piliin mo na sarili mo bago iba ha, para di kana nasasaktan hehe
+</p>
+
+<p>
+I hope you know how much you mean to me. I'm genuinely grateful for every laugh, every conversation, every little moment, and even the simplest things we share. Having you in my life is something I never want to take for granted.
+</p>
+
+<p>
+As we welcome another year, I hope we continue making memories, learning more about each other, and growing together. I hope I get to witness more of your achievements, see you reach your dreams, and be there to remind you how amazing you are whenever you forget, also be reminded na andito lang ako lagi para sumuporta sayo baby ko!😊💜
+</p>
+
+<p>
+I may not always have the perfect words or know exactly how to express everything I feel, but one thing I never want you to doubt is how much I love and appreciate you. Thank you for existing, for choosing to be part of my life, and for being my favorite color in a world that once felt gray,
+Iloveyouusoooosoomuuuch, my baby,  Happy New Yearrr, wifey!
+</p>
+
+<div class="sign">Ikaw lang lagi baby</3</div>
+
+<button class="close" onclick="closeLetters()">
+ok close this 
+</button>
+
+</article>
+
+<!-- IMPORTANT PEOPLE LETTER -->
+<article class="letter" id="people">
+
+<div class="tag">a letter for noobs</div>
+
+<h2>para sa truepa</h2>
+
+<p>
+HAPPY NEW YEAR, EVERYONE! Before we welcome
+another year, I just want to take a moment
+to appreciate all of you.
+</p>
+
+<p>
+Before we officially step into another year, I just want to say thank you for being part of my life. Thank you for the laughs, random kulitan, memories, shared experiences, and even the little moments that might seem ordinary but I'll always appreciate.
+
+</p>
+
+<p>
+
+I'm genuinely grateful that our paths crossed. Each of you has been part of my journey in your own way, and I'm glad I got to share a piece of my life with you.
+
+</p>
+
+<p>
+For this new year, I sincerely hope every single one of you wins in life. I hope you achieve the things you've been working hard for, get the opportunities you've been waiting for, and find happiness in whatever path you choose. May all your silent prayers be answered, your efforts pay off, and your dreams slowly become your reality.
+</p>
+
+<p>
+ 
+I hope life treats you kindly, especially on the days when things get difficult. Don't give up on yourselves. We all have our own timelines, and I hope we all get to experience the kind of success and happiness we've been wishing for.
+</p>
+
+<p>
+
+Whether we talk every day or only once in a while, just know that I appreciate you and I'm thankful to have you in my life. Here's to all of us winning in our own ways. More memories, more laughter, more blessings, and more reasons to celebrate
+</p>
+
+<p>
+Stay safe, take care of yourselves, and
+never forget that you are appreciated, andito lang ako lagi para sainyo.
+
+</p>
+
+<div class="sign">
+SANA MANALO TAYONG LAHAT SA BUHAY!
 </div>
 
-<div class="card hidden" id="page5">
-    <div class="emoji">👬🏿</div>
-    <h1>legit ba?🥺🥺</h1>
-    <p>
-        HWJEJWHWHSHS OKAY SALAMT...
-      JOKE PLEASE HWHEJEHEH I REALLY WANT U
-      SUPER AND I REALLY WANNA KNOW U BETTER
-    </p>
-    <p>
-        ano na next nyan HAHWJWJWHQHHA
-    </p>
-    <div class="small">— im obsessed and puss/esive</div>
+<button class="close" onclick="closeLetters()">
+Close letter
+</button>
+
+</article>
+
+<button class="close"
+style="margin-top:30px"
+onclick="celebrate()">
+One last surprise ✨
+</button>
+
+<div class="bottom">
+MADE WITH AGONY, HATRED, AND ANGER
+</div>
+
+</main>
+
+<div id="toast"
+onclick="if(event.target.id==='toast')closeFinal()">
+
+<div class="finalcard">
+
+<div class="big">🎆💜🎇</div>
+
+<h2>TANGINANYO HAPPY NEWYEARR</h2>
+
+<p>
+Different stories, different memories,
+but all part of one year I'll remember.
+May 2027 be good to every one of us.
+</p>
+
+<p><b>HAPPY NEW YEAR!</b></p>
+
+<button class="close" onclick="closeFinal()">
+Back to the letters
+</button>
+
+</div>
 </div>
 
 <script>
-function showPage(oldPage, newPage) {
-    document.getElementById(oldPage).classList.add("hidden");
-    document.getElementById(newPage).classList.remove("hidden");
+const sky=document.getElementById('sky');
+
+for(let i=0;i<65;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(5+Math.random()*9)+'px';
+ s.style.animationDelay=Math.random()*4+'s';
+ sky.appendChild(s);
 }
 
-function nextPage() {
-    showPage("page1", "page2");
+function openLetter(id){
+ document.querySelectorAll('.letter')
+ .forEach(x=>x.classList.remove('show'));
+
+ const item=document.getElementById(id);
+ item.classList.add('show');
+
+ setTimeout(()=>{
+  item.scrollIntoView({
+   behavior:'smooth',
+   block:'nearest'
+  });
+ },80);
 }
 
-function nextPage2() {
-    showPage("page2", "page3");
+function closeLetters(){
+ document.querySelectorAll('.letter')
+ .forEach(x=>x.classList.remove('show'));
 }
 
-function nextPage3() {
-    showPage("page3", "page4");
+function celebrate(){
+ document.getElementById('toast').classList.add('show');
+
+ const icons=['✦','✧','💜','✨','🎉','♡','🎆'];
+
+ for(let i=0;i<75;i++){
+  const s=document.createElement('span');
+  s.className='fire';
+  s.textContent=icons[Math.floor(Math.random()*icons.length)];
+
+  s.style.left='50%';
+  s.style.top='50%';
+
+  s.style.setProperty(
+   '--x',(Math.random()-.5)*innerWidth*1.1+'px'
+  );
+
+  s.style.setProperty(
+   '--y',(Math.random()-.5)*innerHeight*1.1+'px'
+  );
+
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1800);
+ }
 }
 
-function accepted() {
-    showPage("page4", "page5");
+function closeFinal(){
+ document.getElementById('toast').classList.remove('show');
 }
-
-function runAway() {
-    const btn = document.getElementById("noBtn");
-    btn.style.position = "fixed";
-    btn.style.left = Math.random() * 70 + 10 + "%";
-    btn.style.top = Math.random() * 70 + 10 + "%";
-}
-
-// Floating hearts
-const hearts = ["♡", "💜", "💜🩷", "✧", "♥"];
-
-setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = Math.random() * 20 + 15 + "px";
-    heart.style.animationDuration = Math.random() * 4 + 5 + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 9000);
-}, 500);
 </script>
 
 </body>
